@@ -1,14 +1,39 @@
-# Advent of Code CLI Documentation
+# Advent of Code
 
 Documentation for the local Advent of Code (`2015–2026+`) Python CLI framework. This setup creates template files inside `aocYYYY/` folders, fetches puzzle inputs when requested, and times parsing and part execution.
 
 ## Table of Contents
 
+* [Current Completion](#current-completion)
 * [Repository Layout](#repository-layout)
 * [Environment Configuration (`.env`)](#environment-configuration-env)
 * [WSL2 & VS Code Setup](#wsl2--vs-code-setup)
 * [CLI Reference (`day_init.py` & `runner.py`)](#cli-reference-day_initpy--runnerpy)
 * [Input Downloader & Automation Rules](#input-downloader--automation-rules)
+
+---
+
+## Current Completion
+<!-- ⭐ -->
+
+* **2026:** `2 / 12`
+
+<details>
+<summary> Past Years & Archive (2015–2025)</summary>
+
+* **2025:** `0 / 12`
+* **2024:** `0 / 25`
+* **2023:** `0 / 25`
+* **2022:** `0 / 25`
+* **2021:** `0 / 25`
+* **2020:** `0 / 25`
+* **2019:** `0 / 25`
+* **2018:** `0 / 25`
+* **2017:** `0 / 25`
+* **2016:** `0 / 25`
+* **2015:** `0 / 25`
+
+</details>
 
 ---
 

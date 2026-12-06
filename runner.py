@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import argparse, importlib
-import sys, time
+import argparse, argcomplete # eval "$(register-python-argcomplete ./runner.py)"
+import sys, time, importlib
 from pathlib import Path
 from datetime import date
 
@@ -35,6 +35,8 @@ def main() -> None:
     )
     parser.add_argument("--part1", action="store_true", help="Run only part 1")
     parser.add_argument("--part2", action="store_true", help="Run only part 2")
+
+    argcomplete.autocomplete(parser)
     args = parser.parse_args()
 
     if not (1 <= args.day <= 25):

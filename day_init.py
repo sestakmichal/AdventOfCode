@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-import argparse
-import os
-import sys
-import urllib.error
-import urllib.request
+import argparse, argcomplete # eval "$(register-python-argcomplete ./day_init.py)"
+import os, sys
+import urllib.request, urllib.error
 from datetime import date
 from pathlib import Path
 
@@ -129,6 +127,8 @@ def main() -> None:
         action="store_true",
         help="Overwrite existing day files if they already exist",
     )
+
+    argcomplete.autocomplete(parser)
     args = parser.parse_args()
 
     if not (1 <= args.day <= 25):

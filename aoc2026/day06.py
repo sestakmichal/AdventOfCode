@@ -43,10 +43,6 @@ class Day6Graph(BidirectionalGraph):
         pq: list[tuple[int, int, int, int, int, Point]] = [(-start_prio, r0, rad0, x0, y0, start_p)]
 
         while pq:
-            print()
-            print(self.grid)
-            time.sleep(0.03)
-
             _, _, _, _, _, p = heapq.heappop(pq)
 
             # get possible values that can land in the spot - seen values
@@ -68,6 +64,10 @@ class Day6Graph(BidirectionalGraph):
                     prio = len(self.get_existing_neighbours(spread_neighbour))
                     ring, radial, nx, ny = ring_key(spread_neighbour)
                     heapq.heappush(pq, (-prio, ring, radial, nx, ny, spread_neighbour))
+
+            print()
+            print(self.grid)
+            time.sleep(0.03)
 
             if p.row == p.col == self.grid.height // 2:
                 break

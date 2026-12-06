@@ -19,6 +19,7 @@ DIRECTIONS_8: tuple[tuple[int, int], ...] = (
 )
 
 
+# order for ccomparison
 @dataclass(frozen=True, order=True)
 class Point:
     row: int
@@ -36,8 +37,13 @@ class Point:
     def manhattan(self, other: Point) -> int:
         return abs(self.row - other.row) + abs(self.col - other.col)
 
+    # for: row, col = Point
+    def __iter__(self):
+        yield self.row
+        yield self.col
+
     def __sub__(self, other: Point) -> Point:
-            return Point(self.row - other.row, self.col - other.col)
+        return Point(self.row - other.row, self.col - other.col)
     
     def __add__(self, other: Point) -> Point:
         return Point(self.row + other.row, self.col + other.col)
@@ -101,4 +107,4 @@ class Grid:
         return [neighbor for neighbor in point.neighbors4() if self.in_bounds(neighbor)]
 
     def __str__(self):
-        return '\n'.join(','.join('.' if cell is None else f"{cell:>4}" for cell in row) for row in self.rows)
+        return '\n'.join(';'.join('.' if cell is None else f"{cell:>1}" for cell in row) for row in self.rows)

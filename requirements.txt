@@ -1,0 +1,2 @@
+argcomplete==3.8.0
+z3-solver==5.5.0.0

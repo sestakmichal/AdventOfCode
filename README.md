@@ -41,10 +41,10 @@ Documentation for the local Advent of Code (`2015–2026+`) Python CLI framework
 
 ```text
 AdventOfCode/
-├── _OLD_Solutions
-├── README.md
+├── .venv
 ├── .env
 ├── .gitignore
+├── README.md
 ├── runner.py      # Executes solutions & measures runtime
 ├── day_init.py    # Creates day files & optionally downloads input
 ├── aoc2015/
@@ -58,6 +58,23 @@ AdventOfCode/
 
 * **Root scripts (`runner.py`, `day_init.py`):** Resolve paths relative to the repository root and add the root to `sys.path` so they can import `aocYYYY.dayXX` regardless of your current shell directory.
 * **Year packages (`aoc2015/`–`aoc2026+/`):** Each year has its own package directory (`__init__.py`) and per-day modules (`day01.py` through `day25.py`) alongside `dayXX_input.txt` and `dayXX_test.txt`.
+
+---
+
+## Virtual Environment Setup (`.venv`)
+
+Create and activate a local `.venv` in the repository root so packages like `z3-solver` and `argcomplete` stay isolated from system Python:
+
+```bash
+sudo apt install python3-venv
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+# to update requirements
+pip freeze > requirements.txt
+```
 
 ---
 
